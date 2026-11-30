@@ -41,6 +41,7 @@ Brazilian Day Newark, September 2019. The public poster lists the Sunday kids sh
 
 ## Docs
 
+- `docs/report.html`: the visual report. Open it in a browser after cloning, or run `python3 examples/build_report.py`.
 - `docs/walkthrough.md`: the 12 minute interview path through resume and tool.
 - `docs/iaapa_comparison.md`: what she did, what IAAPA does, where the gap sits and how to say it.
 - `docs/iaapa_europe_briefing.md`: facts to know about IAAPA Europe before the call.

@@ -1,0 +1,104 @@
+<title>EventPulse Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a one-page ops report. Score first, then four evidence panels, then the decision memo. */
+:root { --bg:#f5f6f4; --surface:#ffffff; --fg:#1b2420; --muted:#5d6a63; --line:#d9dfdb; --accent:#0f6b5c;
+  --warn:#b45309; --bad:#b42318; --good:#1f7a4d; --track:#e4e9e6;
+  --sans:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#111816; --surface:#18211e; --fg:#e6ece8; --muted:#9aa9a1;
+  --line:#2b3833; --accent:#4cc9ae; --warn:#f0a35a; --bad:#ff8a7a; --good:#6fd39c; --track:#26332e; color-scheme:dark } }
+:root[data-theme="dark"] { --bg:#111816; --surface:#18211e; --fg:#e6ece8; --muted:#9aa9a1;
+  --line:#2b3833; --accent:#4cc9ae; --warn:#f0a35a; --bad:#ff8a7a; --good:#6fd39c; --track:#26332e; color-scheme:dark }
+body { background:var(--bg); color:var(--fg); font:15px/1.5 var(--sans); padding-block:24px;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); }
+main { max-width:980px; margin:0 auto; display:grid; gap:20px; }
+h1 { font-size:1.7rem; margin:0; text-wrap:balance; }
+h2 { font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0 0 12px; }
+.sub { color:var(--muted); margin:4px 0 0; }
+.notice { border:1px solid var(--warn); color:var(--warn); padding:10px 12px; border-radius:6px; font-size:.9rem; }
+.hero { display:grid; grid-template-columns:200px 1fr; gap:24px; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:20px; }
+.score { font:600 3.4rem/1 var(--mono); color:var(--warn); }
+.score small { font-size:1rem; color:var(--muted); }
+.band { margin-top:8px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--warn); }
+ul.drivers { list-style:none; margin:0; padding:0; display:grid; gap:10px; min-width:0; }
+ul.drivers li { display:grid; grid-template-columns:70px 90px 1fr; gap:10px; align-items:center; }
+.pts { font:.85rem var(--mono); color:var(--muted); }
+.bar { height:8px; background:var(--track); border-radius:4px; overflow:hidden; }
+.bar i { display:block; height:100%; background:var(--accent); }
+.why { font-size:.9rem; min-width:0; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr)); gap:20px; }
+section.panel { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:18px; min-width:0; }
+.kv { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:14px; }
+.kv div b { display:block; font:600 1.25rem var(--mono); }
+.kv div span { font-size:.8rem; color:var(--muted); }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:.9rem; }
+th { text-align:left; font-weight:600; color:var(--muted); border-bottom:1px solid var(--line); padding:6px 8px; }
+td { border-bottom:1px solid var(--line); padding:6px 8px; }
+td.n, th.n { text-align:right; font-family:var(--mono); font-variant-numeric:tabular-nums; }
+td.over { color:var(--bad); }
+.tag { font:.75rem var(--mono); padding:2px 6px; border-radius:4px; border:1px solid var(--line); }
+.tag.estimate,.tag.weak { color:var(--bad); border-color:var(--bad); }
+.tag.quoted { color:var(--warn); border-color:var(--warn); }
+.tag.committed,.tag.actual,.tag.ok { color:var(--good); border-color:var(--good); }
+ul.issues { margin:0; padding-left:18px; display:grid; gap:6px; }
+pre { margin:0; font:.85rem/1.6 var(--mono); white-space:pre-wrap; }
+footer { color:var(--muted); font-size:.85rem; }
+@media (max-width:640px) { .hero { grid-template-columns:1fr; } ul.drivers li { grid-template-columns:60px 1fr; } ul.drivers .bar { display:none; } .kv { grid-template-columns:1fr 1fr; } }
+</style>
+<main>
+  <header>
+    <h1>EventPulse weekly health report</h1>
+    <p class="sub">Worked example on Brazilian Day Newark, as of 12 Aug 2019. Built by Gerusa Souza.</p>
+  </header>
+  <p class="notice">Data lineage: only the 180,000 total budget and the poster versus run sheet gap come from Gerusa's own files. Every other figure is synthetic and stands in until she replaces it. The risk model uses starting weights and is not validated.</p>
+
+  <div class="hero">
+    <div><div class="score">50.4<small> / 100</small></div><div class="band">watch</div></div>
+    <ul class="drivers"><li><span class="pts">25 / 25</span><span class="bar"><i style="width:100%"></i></span><span class="why"><b>block pace</b> pace is &#x27;act now&#x27;, chance of a fee is 99%</span></li><li><span class="pts">9.5 / 25</span><span class="bar"><i style="width:38%"></i></span><span class="why"><b>forecast variance</b> forecast is +3.8% against line budgets</span></li><li><span class="pts">3.8 / 15</span><span class="bar"><i style="width:25%"></i></span><span class="why"><b>unresolved schedule items</b> 2 schedule items differ across documents</span></li><li><span class="pts">3.8 / 15</span><span class="bar"><i style="width:25%"></i></span><span class="why"><b>resource conflicts</b> 1 double bookings of crews or rooms</span></li><li><span class="pts">3.3 / 10</span><span class="bar"><i style="width:33%"></i></span><span class="why"><b>roles without backup</b> 2 of 6 critical roles have no named backup</span></li><li><span class="pts">5 / 10</span><span class="bar"><i style="width:50%"></i></span><span class="why"><b>weak vendors</b> 2 of 4 vendors score below the threshold</span></li></ul>
+  </div>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>Budget forecast</h2>
+      <div class="kv">
+        <div><b>171,300</b><span>forecast</span></div>
+        <div><b>+3.8%</b><span>vs line budgets</span></div>
+        <div><b>5.3%</b><span>chance over ceiling</span></div>
+      </div>
+      <p class="sub">Range across 5,000 runs: 170,313 (P10), 174,389 (P50), 178,808 (P90). 23% of the forecast rests on estimates.</p>
+      <div class="scroll"><table><tr><th>Line</th><th class="n">Budget</th><th class="n">Forecast</th><th class="n">Variance</th><th>Status</th></tr><tr><td>Stage and production</td><td class="n">55,000</td><td class="n">58,500</td><td class="n over">+3,500</td><td><span class="tag quoted">quoted</span></td></tr><tr><td>Talent and travel</td><td class="n">50,000</td><td class="n">50,000</td><td class="n ">+0</td><td><span class="tag committed">committed</span></td></tr><tr><td>Security and staffing</td><td class="n">22,000</td><td class="n">23,500</td><td class="n over">+1,500</td><td><span class="tag estimate">estimate</span></td></tr><tr><td>Permits and city fees</td><td class="n">12,000</td><td class="n">12,000</td><td class="n ">+0</td><td><span class="tag actual">actual</span></td></tr><tr><td>Hospitality and lounge</td><td class="n">14,000</td><td class="n">15,500</td><td class="n over">+1,500</td><td><span class="tag estimate">estimate</span></td></tr><tr><td>Marketing and signage</td><td class="n">12,000</td><td class="n">11,800</td><td class="n ">-200</td><td><span class="tag quoted">quoted</span></td></tr></table></div>
+    </section>
+
+    <section class="panel">
+      <h2>Hotel room block</h2>
+      <div class="kv">
+        <div><b>22 / 32</b><span>rooms per night vs floor</span></div>
+        <div><b>11</b><span>days to cutoff</span></div>
+        <div><b>6.4</b><span>rooms per week needed</span></div>
+      </div>
+      <p class="sub">Status: <b>act now</b>. Chance of an attrition fee: 99%. Expected fee 5,667, worst 10 percent of runs 8,629.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Vendor scorecard</h2>
+      <div class="scroll"><table><tr><th>Vendor</th><th class="n">Score</th><th>Flag</th><th>Backup</th></tr><tr><td>Stage and sound A</td><td class="n">91.4</td><td><span class="tag ok">ok</span></td><td>backup named</td></tr><tr><td>Staffing C</td><td class="n">85.3</td><td><span class="tag ok">ok</span></td><td>backup named</td></tr><tr><td>Security B</td><td class="n">47.8</td><td><span class="tag weak">below threshold</span></td><td>no backup</td></tr><tr><td>Lounge furniture D</td><td class="n">37.7</td><td><span class="tag weak">below threshold</span></td><td>no backup</td></tr></table></div>
+    </section>
+
+    <section class="panel">
+      <h2>Schedule and crew checks</h2>
+      <ul class="issues"><li><b>Mismatch</b> Sun Kids show: poster 13:30, run sheet 14:30 (60 min)</li><li><b>One source only</b> Sun Closing set, missing from poster</li><li><b>Double booking</b> Stage crew 1: Sat teardown and Sun load-in overlap 30 min</li></ul>
+    </section>
+  </div>
+
+  <section class="panel"><h2>Decision memo</h2><pre>What changed: forecast 171,300 against line budgets of 165,000 (+3.8%).
+Driver: Stage and production, +3,500 versus budget (quoted).
+Contingency left: 8,700 of 15,000.
+Options:
+  1. Hold contingency and re-quote security
+  2. Cut lounge scope
+  3. Approve overage from sponsor funds
+Decision needed by: end of week.</pre></section>
+  <footer>Source code: github.com/LaMariah/eventpulse-walkthrough. Regenerate with examples/build_report.py.</footer>
+</main>
