@@ -25,6 +25,7 @@ Run it:
 
 ```
 python3 examples/run_demo.py
+python3 examples/street_ops.py
 python3 -m pytest tests
 ```
 
@@ -42,6 +43,7 @@ Brazilian Day Newark, September 2019. The public poster lists the Sunday kids sh
 ## Docs
 
 - `docs/report.html`: the visual report. Open it in a browser after cloning, or run `python3 examples/build_report.py`.
+- `docs/street_ops_case.md`: street operations budget for Newark and Manhattan, sorted by how firm each number is.
 - `docs/walkthrough.md`: the 12 minute interview path through resume and tool.
 - `docs/iaapa_comparison.md`: what she did, what IAAPA does, where the gap sits and how to say it.
 - `docs/iaapa_europe_briefing.md`: facts to know about IAAPA Europe before the call.
