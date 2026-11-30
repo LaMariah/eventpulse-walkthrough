@@ -1,7 +1,6 @@
 # EventPulse: an event operations walkthrough
 
-Built by Gerusa Souza from her own events, for the Senior Manager, Meetings and Special Events interview at IAAPA.
-
+Built by Gerusa Souza from her own events.
 ![EventPulse weekly health report](docs/images/report.png)
 
 The report above comes from `python3 examples/build_report.py`. Every figure in it is labeled synthetic or from her own files.
@@ -10,7 +9,7 @@ The report above comes from `python3 examples/build_report.py`. Every figure in 
 
 Planners run several events at once across spreadsheets, email and chat. Four numbers decide whether a program holds: the budget forecast, the hotel block pickup, the vendor record and the schedule. They live in four places and no one sees them together until something fails.
 
-Market evidence behind the problem (sources in `docs/iaapa_europe_briefing.md`):
+Market evidence behind the problem 
 - EventsAir State of Events 2026: 61.9% of 380+ professionals cite budget constraints, and 7% expect a significant budget increase.
 - Global DMC Partners: rising costs rank first, then availability, budget management, timely approvals and contract negotiation.
 - Cvent and Forrester guidance points to centralizing vendor and budget data.
@@ -37,7 +36,7 @@ python3 -m pytest tests
 
 - The code runs and 10 tests pass.
 - The risk score is a rules model with starting weights. It is not trained and not validated. The plan to validate it is in `docs/validation_plan.md`.
-- Every number in the demo is tagged: `recalled` (Gerusa confirmed it), `estimated` (her best guess), `synthetic` (invented to run the code). Only the schedule discrepancy comes from her own files. Everything else is synthetic until she replaces it.
+- Every number in the demo is tagged: `recalled` , `estimated` (her best guess), `synthetic`. Only the schedule discrepancy comes from her own files. Everything else is synthetic until she replaces it.
 - No guest data, no personal data and no client contract terms are in this repo.
 
 ## Where the example comes from
