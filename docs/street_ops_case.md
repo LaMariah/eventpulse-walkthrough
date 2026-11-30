@@ -29,5 +29,5 @@ Checks run on the workbook: the Newark subtotal (321,200) and Manhattan subtotal
 ## Open items
 
 1. This is a 2026 planning model. It does not describe what the 2019 Newark production cost. Present it as a planning method, not as a past budget.
-2. The 180,000 dollar figure in the portfolio and this model's 369,380 dollar Newark total cover different scope. The model leaves out artist, stage and AV costs and includes city operations. State which scope the 180,000 covers before an interviewer asks.
+2. The portfolio's 180,000 dollar figure came from a sponsor workbook with wrong data. Correct the portfolio before the interview. This model's 369,380 dollar Newark total covers city operations only and leaves out artist, stage and AV costs.
 3. Who built the workbook, and which rates came from real quotes? Say so up front.

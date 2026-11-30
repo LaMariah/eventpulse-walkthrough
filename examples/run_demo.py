@@ -5,7 +5,8 @@ DATA LINEAGE
   estimated  : her best guess, to be replaced with records
   synthetic  : invented to exercise the code, not a claim about any real event
 
-Only the 180,000 total budget and the schedule discrepancy come from her own files.
+Only the schedule discrepancy comes from her own files.
+The 180,000 total is a placeholder. The sponsor workbook it came from held wrong data.
 Every split, rate, rooms count and vendor figure below is synthetic until she replaces it.
 """
 
@@ -29,8 +30,8 @@ LINES = [
     forecast.Line("Hospitality and lounge", 14000, 15500, "estimate", "synthetic"),
     forecast.Line("Marketing and signage", 12000, 11800, "quoted", "synthetic"),
 ]
-TOTAL_BUDGET_RECALLED = 180000  # recalled by Gerusa
-CONTINGENCY = TOTAL_BUDGET_RECALLED - sum(line.budget for line in LINES)
+TOTAL_BUDGET_PLACEHOLDER = 180000  # synthetic, not the real Newark budget
+CONTINGENCY = TOTAL_BUDGET_PLACEHOLDER - sum(line.budget for line in LINES)
 
 # ---------------------------------------------------------------- hotel block
 BLOCK = attrition.RoomBlock(rooms_per_night=40, nights=3, rate=189.0, allowance=0.20)
@@ -99,7 +100,7 @@ def main() -> None:
         print(f"  {c['points']:>5}  of {c['weight']:<3} {c['factor']:<26} {c['reason']}")
 
     print("\nBUDGET")
-    print(f"  Total budget (recalled): {money(TOTAL_BUDGET_RECALLED)}")
+    print(f"  Total budget (placeholder): {money(TOTAL_BUDGET_PLACEHOLDER)}")
     print(f"  Line budgets (synthetic): {money(t['line_budget'])}  contingency: {money(CONTINGENCY)}")
     print(f"  Forecast: {money(t['forecast'])}  variance: {t['variance_pct']:+.1%}")
     print(f"  P10 {money(sim['p10'])}  P50 {money(sim['p50'])}  P90 {money(sim['p90'])}")

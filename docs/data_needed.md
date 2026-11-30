@@ -3,8 +3,8 @@
 Answer from memory or records. Mark each answer: recalled, estimated or guess. Rough ranges are fine.
 
 ## Brazilian Day Newark 2019
-0. Which scope does the 180,000 dollar figure cover? The street operations workbook totals 369,380 for Newark and excludes artists, stage and AV.
-1. How did the 180,000 dollars split? Stage and production, talent, security, staffing, permits, hospitality, marketing. Amounts or percentages.
+0. The 180,000 figure came from a sponsor workbook with wrong data, so it is out. What was the real Newark budget, or a range, and from which document?
+1. How did the real budget split? Stage and production, talent, security, staffing, permits, hospitality, marketing. Amounts or percentages.
 2. Which line moved most against the plan, and by how much?
 3. Which vendors did you use by category? Names stay private, so label them A, B, C. For each: on time or late, final invoice versus quote.
 4. Did the hotel block exist for talent or VIPs? Rooms per night, nights, rate, pickup, any fee.

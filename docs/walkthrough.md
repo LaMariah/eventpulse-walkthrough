@@ -14,7 +14,7 @@ Say plainly: the tool is a working prototype. The model is rules based and not y
 Pick one line per role. Keep each to 30 seconds.
 
 - Ambiente Eventos: where the production habits started.
-- Emperialle: Brazilian Day Newark, nearly 100 people, a 180,000 dollar budget. This is the anchor story.
+- Emperialle: Brazilian Day Newark, nearly 100 people. This is the anchor story. Do not quote a budget figure until the real one is confirmed.
 - Formula 1 and Porsche Cup at Interlagos: led 120+ staff, VIP setup in under 24 hours at the 500 Miles race. Use only the version she can defend in detail.
 - Baruch MS in Business Analytics: why the tool exists.
 

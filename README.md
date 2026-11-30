@@ -33,7 +33,7 @@ python3 -m pytest tests
 
 - The code runs and 10 tests pass.
 - The risk score is a rules model with starting weights. It is not trained and not validated. The plan to validate it is in `docs/validation_plan.md`.
-- Every number in the demo is tagged: `recalled` (Gerusa confirmed it), `estimated` (her best guess), `synthetic` (invented to run the code). Only the 180,000 Newark total and the schedule discrepancy come from her own files. Everything else is synthetic until she replaces it.
+- Every number in the demo is tagged: `recalled` (Gerusa confirmed it), `estimated` (her best guess), `synthetic` (invented to run the code). Only the schedule discrepancy comes from her own files. Everything else is synthetic until she replaces it.
 - No guest data, no personal data and no client contract terms are in this repo.
 
 ## Where the example comes from
