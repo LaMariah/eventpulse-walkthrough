@@ -2,6 +2,10 @@
 
 Built by Gerusa Souza from her own events, for the Senior Manager, Meetings and Special Events interview at IAAPA.
 
+![EventPulse weekly health report](docs/images/report.png)
+
+The report above comes from `python3 examples/build_report.py`. Every figure in it is labeled synthetic or from her own files.
+
 ## The problem
 
 Planners run several events at once across spreadsheets, email and chat. Four numbers decide whether a program holds: the budget forecast, the hotel block pickup, the vendor record and the schedule. They live in four places and no one sees them together until something fails.

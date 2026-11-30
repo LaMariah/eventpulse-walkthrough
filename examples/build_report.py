@@ -42,7 +42,7 @@ def build() -> str:
     )
     vrows = "".join(
         f'<tr><td>{escape(r["name"])}</td><td class="n">{r["score"]}</td>'
-        f'<td><span class="tag {"weak" if r["weak"] else "ok"}">{"below threshold" if r["weak"] else "ok"}</span></td>'
+        f'<td><span class="tag {"weak" if r["weak"] else "ok"}">{"weak" if r["weak"] else "ok"}</span></td>'
         f'<td>{"backup named" if r["backup_named"] else "no backup"}</td></tr>'
         for r in card
     )
